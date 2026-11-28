@@ -92,7 +92,7 @@ main { position: relative; flex: 1; display: flex; align-items: center; justify-
 .card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4;
   background: linear-gradient(155deg, rgba(255,255,255,.16), transparent 38%); box-shadow: inset 0 0 0 1px rgba(27,33,82,.18); }
 .card > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.card.dealt { animation: deal .55s cubic-bezier(.2,.8,.2,1); }
+.card.dealt { animation: deal .55s cubic-bezier(.2,.8,.2,1); will-change: transform; }   /* stays on its own layer after the flip, so the art does not snap sideways by a subpixel when the animation ends */
 @keyframes deal {
   from { transform: translateY(-60px) rotateY(100deg) scale(.9); }
   to   { transform: var(--rest, none); }   /* ends where the card really rests, so it does not jump when the animation finishes */
