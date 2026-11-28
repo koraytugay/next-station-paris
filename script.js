@@ -405,8 +405,11 @@
     });
     setTimeout(() => {
       flyers.forEach(el => el.remove());
+      // The draw pile is only ever hidden by this shuffle, so always give it back, even if a newer animation took over
+      // (otherwise a draw landing just after the lock leaves the pile invisible for the rest of the round).
+      deck.style.visibility = '';
       if (token !== fxToken) return;
-      deck.style.visibility = ''; card.style.visibility = '';
+      card.style.visibility = '';
       void card.offsetWidth; card.classList.add('dealt');
     }, SHUFFLE_MS + 700);
   }
