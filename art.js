@@ -15,7 +15,7 @@
   const S = `fill="none" stroke="${NAVY}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"`;
   const SHAPE = {
     circle: `<circle cx="50" cy="50" r="27" ${S}/>`,
-    triangle: `<polygon points="30,22 78,50 30,78" ${S}/>`,
+    triangle: `<polygon points="50,21 80,76 20,76" ${S}/>`,
     square: `<rect x="25" y="25" width="50" height="50" rx="3" ${S}/>`,
     pentagon: `<polygon points="50,19 80,41 69,78 31,78 20,41" ${S}/>`,
   };
@@ -463,6 +463,16 @@
     <path d="M38 24L50 12L62 18L${w - 6} 9" fill="none" stroke="${BLUE}" stroke-width="1.8"/><path d="M40 10L54 22L68 22L${w - 8} 26" fill="none" stroke="${RED}" stroke-width="1.8"/><path d="M58 8V26" stroke="${GREEN}" stroke-width="1.8"/>
     <path d="M44 16L${w - 10} 16" stroke="${YEL}" stroke-width="1.8"/>
     ${[[50, 12], [62, 18], [54, 22], [58, 16], [68, 22], [w - 16, 16]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.8" fill="${WHITE}" stroke="${NAVY}" stroke-width=".9"/>`).join('')}</g>`;
+  // the platform poster, as on the real cards: navy frame, red panel with a heart, the Eiffel Tower on white, a smiley on red
+  const poster = (x, y, w = 78, h = 46) => `<g transform="translate(${x} ${y})">
+    <rect x="-2" y="-2" width="${w + 4}" height="${h + 4}" rx="1.6" fill="${NAVY}"/>
+    <rect x="0" y="0" width="${w}" height="${h}" fill="${NAVY}"/><rect x="${w * .12}" y="${h * .13}" width="${w * .5}" height="2" fill="${WHITE}"/>
+    <rect x="0" y="${h * .3}" width="${w}" height="${h * .7}" fill="${WHITE}"/>
+    <rect x="0" y="${h * .3}" width="${w * .42}" height="${h * .7}" fill="${RED}"/><rect x="${w * .66}" y="${h * .3}" width="${w * .34}" height="${h * .7}" fill="${RED}"/>
+    <path d="M${w * .13} ${h * .78}c-${w * .06} -${h * .08} ${w * .01} -${h * .2} ${w * .05} -${h * .1}c${w * .04} -${h * .1} ${w * .11} .0 ${w * .05} ${h * .1}l-${w * .05} ${h * .1}z" fill="${WHITE}"/>
+    <path d="M${w * .5} ${h * .33}L${w * .4} ${h - 1}M${w * .5} ${h * .33}L${w * .6} ${h - 1}M${w * .46} ${h * .62}h${w * .08}M${w * .43} ${h * .8}h${w * .14}" stroke="${NAVY}" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M${w * .42} ${h - 1}q${w * .08} -${h * .22} ${w * .16} 0" stroke="${NAVY}" stroke-width="1.6" fill="none"/>
+    <circle cx="${w * .83}" cy="${h * .63}" r="${h * .27}" fill="${WHITE}"/><circle cx="${w * .79}" cy="${h * .57}" r="1.4" fill="${NAVY}"/><circle cx="${w * .87}" cy="${h * .57}" r="1.4" fill="${NAVY}"/>
+    <path d="M${w * .77} ${h * .67}q${w * .06} ${h * .13} ${w * .12} 0" stroke="${NAVY}" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
   const seat = (x, w = 40) => `<g transform="translate(${x} ${FY})"><path d="M4 0V-8M${w - 4} 0V-8" stroke="${NAVY}" stroke-width="1.6"/><rect x="0" y="-12" width="${w}" height="4" rx="2" fill="${GREEN}" stroke="${NAVY}" stroke-width="1"/></g>`;
   const bin = (x) => `<g transform="translate(${x} ${FY})"><path d="M-4 0V-12M4 0V-12" stroke="${NAVY}" stroke-width="1.2"/><rect x="-5" y="-14" width="10" height="9" rx="2" fill="${GREEN}" stroke="${NAVY}" stroke-width="1"/><path d="M-5 -11h10" stroke="${NAVY}" stroke-width=".8"/></g>`;
   const clock = (x, y) => `<path d="M${x} ${y - 10}v6" stroke="${NAVY}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="6" fill="${WHITE}" stroke="${NAVY}" stroke-width="1.6"/><path d="M${x} ${y}v-3.6M${x} ${y}h2.6" stroke="${NAVY}" stroke-width="1" stroke-linecap="round"/>`;
@@ -477,11 +487,11 @@
     circle: () => mapBoard(20, 94) + clock(140, 102) + door(196, RED) + door(228, BLUE)
       + person(132, FY, { c: YEL, hs: 'long', h: '#3a2a20', skirt: 1, bag: RED, k: 2 }) + person(150, FY, { c: GREEN2, hs: 'short', h: NAVY, case: RED, f: 1 })
       + person(166, FY, { c: RED, s: .68, hs: 'pony', h: '#f0b23a', ice: 1 }) + bin(262),
-    triangle: () => mapBoard(16, 94) + plant(124)
+    triangle: () => mapBoard(16, 94) + poster(190, 90, 68, 42) + plant(124)
       + seat(30, 44) + person(36, FY, { c: RED, pose: 'sit', hs: 'short', h: NAVY, k: 1 }) + person(52, FY, { c: BLUE, pose: 'sit', hs: 'long', h: '#6b4226', skirt: 1 })
       + seat(142, 44) + person(150, FY, { c: YEL, pose: 'read', sit: 1, hs: 'beret', h: RED }) + person(166, FY, { c: GREEN2, pose: 'sit', hs: 'bun', h: '#3a2a20', k: 2 })
       + person(104, FY, { c: RED, pose: 'walk', hs: 'cap', h: BLUE, pack: YEL }) + person(222, FY, { c: BLUE, hs: 'short', h: NAVY, k: 1, f: 1, case: YEL }) + person(240, FY, { c: YEL, s: .68, pose: 'wave', hs: 'pony', h: '#6b4226' }),
-    square: () => escalator(40) + person(196, FY, { c: YEL, pose: 'read', hs: 'short', h: NAVY, k: 1 })
+    square: () => escalator(40) + poster(104, 90, 82, 48) + person(196, FY, { c: YEL, pose: 'read', hs: 'short', h: NAVY, k: 1 })
       + person(212, FY, { c: RED, s: .68, hs: 'bun', h: '#f0b23a', ice: 1 }) + door(228, RED) + plant(18),
     pentagon: () => mapBoard(58, 94) + seat(14, 40) + person(20, FY, { c: BLUE, pose: 'read', sit: 1, hs: 'short', h: '#6b4226', k: 2 }) + person(36, FY, { c: RED, pose: 'sit', hs: 'long', h: NAVY, skirt: 1 })
       + person(84, FY, { c: GREEN2, hs: 'short', h: NAVY, pose: 'hold', k: 1 }) + person(96, FY, { c: YEL, s: .68, hs: 'pony', h: '#3a2a20', balloon: RED })
