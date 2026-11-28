@@ -2,7 +2,7 @@
 const CACHE = 'ns-paris-helper';
 // sw.js is byte-identical between most releases, so the browser would not reinstall it. Bump this number whenever the
 // list of precached files below changes: it changes this file, which makes the browser run `install` again.
-const VERSION = 8;
+const VERSION = 7;
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
