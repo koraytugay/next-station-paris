@@ -324,6 +324,7 @@
       front.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;';
       const back = document.createElement('div'); back.className = 'card small back';
       back.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;margin:0;border-width:4px;border-radius:18px;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;';
+      back.style.setProperty('--w', w + 'px');   // the back's pattern is sized from --w: use this card's real width, or it would not match the deck's backs
       const el = document.createElement('div'); el.append(front, back);
       fly(el, w, h, c.x, c.y); el.style.transformStyle = 'preserve-3d';
       const k = fx.deck.w / w, dx = fx.deck.x - c.x, dy = fx.deck.y - c.y;
@@ -375,6 +376,7 @@
         it.node.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;';
         const back = document.createElement('div'); back.className = 'card small back';
         back.style.cssText = `position:absolute;inset:0;width:100%;height:100%;margin:0;border-width:${it.w > 200 ? 4 : 3}px;border-radius:${it.w > 200 ? 18 : 12}px;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;`;
+        back.style.setProperty('--w', it.w + 'px');
         el.append(it.node, back);
       } else {
         it.node.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;margin:0;';
